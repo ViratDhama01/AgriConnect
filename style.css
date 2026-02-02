@@ -1,0 +1,193 @@
+:root {
+    --primary-color: #00f3ff;
+    /* Cyan */
+    --secondary-color: #ff00ff;
+    /* Magenta */
+    --accent-color: #00ff00;
+    /* Lime */
+    --bg-color: #050505;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-color: #ffffff;
+    --font-main: 'Rajdhani', sans-serif;
+    --font-display: 'Orbitron', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background Grid Animation */
+.background-grid {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image:
+        linear-gradient(var(--glass-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(500px) rotateX(60deg);
+    animation: grid-move 20s linear infinite;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+@keyframes grid-move {
+    0% {
+        transform: perspective(500px) rotateX(60deg) translateY(0);
+    }
+
+    100% {
+        transform: perspective(500px) rotateX(60deg) translateY(50px);
+    }
+}
+
+.calculator-container {
+    position: relative;
+    z-index: 1;
+}
+
+.calculator-body {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow:
+        0 0 20px rgba(0, 243, 255, 0.1),
+        0 0 40px rgba(0, 243, 255, 0.05),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+    width: 450px;
+    /* Increased width */
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+/* ... (hover state remains same) ... */
+
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* Keep 4 columns but we will rearrange items or maybe go to 5? */
+    /* Let's stick to 4 columns for now and let the HTML structure define the flow, 
+       but wait, I added a lot of buttons. 
+       Previous: 4x5 = 20 slots.
+       New: 
+       Row 1: AC(2), DEL, / (4 slots)
+       Row 2: sin, cos, tan, log (4 slots)
+       Row 3: 7, 8, 9, * (4 slots)
+       Row 4: ln, sqrt, pow, pi (4 slots)
+       Row 5: 4, 5, 6, - (4 slots)
+       Row 6: e, (, ), ! (4 slots)
+       Row 7: 1, 2, 3, + (4 slots)
+       Row 8: ., 0, =(2) (4 slots)
+       
+       Total 8 rows. 
+    */
+    gap: 12px;
+}
+
+.scientific {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+}
+
+.scientific:hover {
+    box-shadow: 0 0 15px var(--accent-color);
+    text-shadow: 0 0 5px var(--accent-color);
+}
+
+.btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: var(--font-main);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+.operator {
+    color: var(--secondary-color);
+    border-color: rgba(255, 0, 255, 0.3);
+}
+
+.operator:hover {
+    box-shadow: 0 0 15px var(--secondary-color);
+    text-shadow: 0 0 5px var(--secondary-color);
+}
+
+.action-btn {
+    background: rgba(0, 243, 255, 0.1);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.action-btn:hover {
+    background: var(--primary-color);
+    color: #000;
+    box-shadow: 0 0 20px var(--primary-color);
+}
+
+/* Click Animation */
+@keyframes ripple {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3);
+    }
+
+    100% {
+        box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+    }
+}
+
+.btn:active {
+    animation: ripple 0.3s linear;
+}
